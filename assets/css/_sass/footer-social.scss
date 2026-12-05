@@ -1,4 +1,3 @@
-/* Refined understated social icon chips */
 .rounded-social-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -28,17 +27,27 @@ body.fontawesome-loaded .rounded-social-buttons {
   height: 2.15rem;
   padding: 0;
   text-decoration: none;
-  color: var(--text-muted);
-  background: var(--surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+  color: #fefefe;
+  background: var(--social-color);
+  border: 1px solid transparent;
+  border-radius: 50%;
   font-size: 1rem;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
-    color 0.2s ease,
-    background 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: transform 0.5s ease, color 0.5s ease,
+    background-color 0.5s ease, border-color 0.5s ease;
+
+  @each $service, $color in (
+    email: #60c17d, scholar: #4285f4, github: #000000, orcid: #a6ce3b,
+    linkedin: #007bb5, researchgate: #5dd1b0, x: #000000, bluesky: #74c0fc,
+    facebook: #3b5998, quora: #a82400, stackoverflow: #f48024, substack: #ff6519
+  ) {
+    &.#{$service} {
+      --social-color: #{$color};
+    }
+  }
+
+  &.email {
+    --social-hover-border: #000000;
+  }
 
   i {
     font-size: 1.02rem;
@@ -47,11 +56,31 @@ body.fontawesome-loaded .rounded-social-buttons {
 
   &:hover,
   &:focus-visible {
-    color: var(--brand-ink);
-    background: color-mix(in srgb, var(--brand) 9%, var(--surface));
-    border-color: color-mix(in srgb, var(--brand) 38%, var(--border-subtle));
-    box-shadow: 0 6px 14px -6px var(--brand-shadow);
-    transform: translateY(-2px);
+    color: var(--social-color);
+    background: #fefefe;
+    border-color: var(--social-hover-border, var(--social-color));
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: rotate(360deg);
+    }
+  }
+
+  &.instagram {
+    --instagram-gradient: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    background: var(--instagram-gradient) border-box;
+
+    &:hover,
+    &:focus-visible {
+      background: linear-gradient(#fefefe, #fefefe) padding-box, var(--instagram-gradient) border-box;
+      border-color: transparent;
+
+      i {
+        background: var(--instagram-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+    }
   }
 }
 

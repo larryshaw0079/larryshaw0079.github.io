@@ -9,7 +9,7 @@
 #   type         journal | conference | techreport | preprint   (controls badge colour)
 #   award        optional: Oral | Spotlight | Highlight | Best Paper ... (red badge)
 #   keywords     optional: list of short topic tags shown on the card
-#   image        optional: path to a teaser image, e.g. /assets/images/pubs/cosleep.png
+#   image        optional: path to a teaser image, e.g. /assets/images/pubs/clip3d.png
 #                (drop images into assets/images/pubs/; a styled placeholder is shown if empty)
 #   note         optional footnote, e.g. "* equal contribution"
 #   links        label -> url pairs, rendered as buttons
@@ -205,40 +205,3 @@
   image: /assets/images/pubs/clip3d.png
   links:
     Paper: https://arxiv.org/abs/2505.18819
-
-- title: "CoSleep: A Multi-view Representation Learning Framework for Self-Supervised Learning of Sleep Stage Classification"
-  authors:
-    - name: Jianan Ye
-      cofirst: true
-    - name: Qinfeng Xiao
-      me: true
-      cofirst: true
-  venue: IEEE Signal Processing Letters
-  venue_short: IEEE SPL
-  year: 2021
-  type: journal
-  keywords:
-    - Self-Supervised Learning
-    - Multi-View Learning
-    - EEG Sleep Staging
-  image: /assets/images/pubs/cosleep.png
-  links:
-    Paper: https://ieeexplore.ieee.org/document/9627561
-    Code: https://github.com/larryshaw0079/CoSleep
-
-- title: "Self-Supervised Learning for Sleep Stage Classification with Predictive and Discriminative Contrastive Coding"
-  authors:
-    - name: Qinfeng Xiao
-      me: true
-  venue: The International Conference on Acoustics, Speech, & Signal Processing
-  venue_short: ICASSP
-  year: 2021
-  type: conference
-  keywords:
-    - Self-Supervised Learning
-    - Contrastive Coding
-    - EEG Sleep Staging
-  image: /assets/images/pubs/sleepdpc.png
-  links:
-    Paper: https://ieeexplore.ieee.org/document/9414752
-    Code: https://github.com/larryshaw0079/SleepDPC

@@ -38,7 +38,7 @@ My research interests include:
 
 {% include experience.html %}
 
-## Publications
+## Seleted Publications {#publications}
 
 <span class="pub-legend"><sup>*</sup> denotes equal contribution; co-first author names swap order automatically.</span>
 
