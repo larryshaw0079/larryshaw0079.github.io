@@ -6,12 +6,133 @@
 #   venue        full venue name (italicised in the card)
 #   venue_short  short name shown in the badge and the placeholder thumbnail
 #   year         publication year
-#   type         journal | conference | preprint   (controls badge colour)
+#   type         journal | conference | techreport | preprint   (controls badge colour)
 #   award        optional: Oral | Spotlight | Highlight | Best Paper ... (red badge)
+#   keywords     optional: list of short topic tags shown on the card
 #   image        optional: path to a teaser image, e.g. /assets/images/pubs/cosleep.png
 #                (drop images into assets/images/pubs/; a styled placeholder is shown if empty)
 #   note         optional footnote, e.g. "* equal contribution"
 #   links        label -> url pairs, rendered as buttons
+
+- title: "Code2Object: Benchmarking and Harnessing Agentic 3D Code Generation"
+  authors:
+    - name: Qinfeng Xiao
+      me: true
+      cofirst: true
+    - name: Chenhan Jiang
+      cofirst: true
+    - name: Wenyi Li
+    - name: Xinyuan Zhang
+    - name: Bo Yang
+    - name: Kit-lun Yick
+    - name: Yirui Guan
+    - name: Lifu Wang
+    - name: Xiaoxue Chen
+    - name: Song Tang
+    - name: Jiaxin Lin
+    - name: Rui Chen
+  venue: Tech Report
+  venue_short: Tech Report
+  year: 2026
+  type: techreport
+  keywords:
+    - Agentic 3D Generation
+    - Procedural 3D Coding
+    - Benchmark & Harness
+  image: /assets/images/pubs/code2obj.png
+  links:
+    arXiv (Coming Soon): ""
+
+- title: "Beyond Recognition: Benchmarking and Advancing Fine-Grained Object Understanding"
+  authors:
+    - name: Qinfeng Xiao
+      me: true
+  venue: Tech Report
+  venue_short: Tech Report
+  year: 2026
+  type: techreport
+  keywords:
+    - Fine-Grained 3D Understanding
+    - Multimodal Spatial Perception
+    - Object-Centric VLM
+  image: /assets/images/pubs/objectarena.png
+  links:
+    arXiv (Coming Soon): ""
+
+- title: "Semantic Token Ordering for Faithful Video Diffusion Acceleration"
+  authors:
+    - name: Qinfeng Xiao
+      me: true
+    - name: Chenhan Jiang
+    - name: Hui Liu
+    - name: Bo Yang
+    - name: Kit-lun Yick
+    - name: Fabio Poiesi
+    - name: Guofeng Mei
+  venue: Preprint
+  venue_short: Preprint
+  year: 2026
+  type: preprint
+  keywords:
+    - Video Diffusion
+    - Sparse Attention
+    - Semantic Token Ordering
+  image: /assets/images/pubs/semcurve.png
+  links:
+    Paper: https://arxiv.org/abs/2612.05158
+    Project: https://larryshaw0079.github.io/SemCurve/
+
+- title: "Fovea3D: Where to spend scene tokens in 3D large multimodal models"
+  authors:
+    - name: Guofeng Mei
+      cofirst: true
+    - name: Qinfeng Xiao
+      me: true
+      cofirst: true
+    - name: Wentao Qu
+    - name: Zanxi Ruan
+    - name: Chenhan Jiang
+    - name: Bo Yang
+    - name: Kit-lun Yick
+    - name: Marco Cristani
+    - name: Yiming Wang
+    - name: Fabio Poiesi
+  venue: Preprint
+  venue_short: Preprint
+  year: 2026
+  type: preprint
+  keywords:
+    - 3D Multimodal LLMs
+    - Scene Tokenization
+    - 3D Scene Understanding
+  image: /assets/images/pubs/fovea3d.png
+  links:
+    Paper: https://arxiv.org/abs/2612.03825
+    Project: https://tev-fbk.github.io/fovea3d/
+
+- title: "Action-aware visual steering for world-action models"
+  authors:
+    - name: Guofeng Mei
+    - name: Zanxi Ruan
+    - name: Qinfeng Xiao
+      me: true
+    - name: Jaime Corsetti
+    - name: Chenhan Jiang
+    - name: Marco Cristani
+    - name: Yiming Wang
+    - name: Fabio Poiesi
+  venue: Preprint
+  venue_short: Preprint
+  year: 2026
+  type: preprint
+  keywords:
+    - World-Action Models
+    - Visual Steering
+    - Robotic Manipulation
+  image: /assets/images/pubs/rare.png
+  links:
+    Paper: https://arxiv.org/abs/2612.03768
+    Project: https://tev-fbk.github.io/rare/
 
 - title: "Articulating then Matching: Zero-Shot Shape Matching for Uncurated Data"
   authors:
@@ -23,10 +144,14 @@
     - name: Chenyuan Yi
     - name: Liying Zhang
     - name: Kit-lun Yick
-  venue: arXiv
-  venue_short: arXiv
+  venue: Preprint
+  venue_short: Preprint
   year: 2026
   type: preprint
+  keywords:
+    - 3D Shape Matching
+    - Zero-Shot
+    - Cross-Representation 3D
   image: /assets/images/pubs/articulating.png
   links:
     Paper: https://arxiv.org/abs/2606.29167
@@ -46,6 +171,10 @@
   venue_short: CVPR
   year: 2026
   type: conference
+  keywords:
+    - 3D Shape Matching
+    - Language Guidance
+    - Dense Correspondence
   image: /assets/images/pubs/shape-matching.png
   links:
     Paper: https://arxiv.org/abs/2602.19112
@@ -65,10 +194,14 @@
     - name: Nicu Sebe
     - name: Ming-Hsuan Yang
     - name: Fabio Poiesi
-  venue: arXiv
-  venue_short: arXiv
-  year: 2025
+  venue: Preprint
+  venue_short: Preprint
+  year: 2026
   type: preprint
+  keywords:
+    - 3D Understanding
+    - Unified Tokenization
+    - 2D-to-3D Distillation
   image: /assets/images/pubs/clip3d.png
   links:
     Paper: https://arxiv.org/abs/2505.18819
@@ -84,6 +217,10 @@
   venue_short: IEEE SPL
   year: 2021
   type: journal
+  keywords:
+    - Self-Supervised Learning
+    - Multi-View Learning
+    - EEG Sleep Staging
   image: /assets/images/pubs/cosleep.png
   links:
     Paper: https://ieeexplore.ieee.org/document/9627561
@@ -97,6 +234,10 @@
   venue_short: ICASSP
   year: 2021
   type: conference
+  keywords:
+    - Self-Supervised Learning
+    - Contrastive Coding
+    - EEG Sleep Staging
   image: /assets/images/pubs/sleepdpc.png
   links:
     Paper: https://ieeexplore.ieee.org/document/9414752

@@ -1,84 +1,109 @@
 /* Publication cards (home page publications section) */
 
 .pub-list {
-  margin: 1em 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  margin: 0.85rem 0;
 }
 
 .pub-legend {
-  font-size: 0.75em;
-  color: #999;
-
-  @at-root :root[data-theme="dark"] & {
-    color: #8f8f8f;
-  }
+  display: block;
+  margin: -0.35rem 0 0.95rem;
+  font-size: 0.83rem;
+  color: var(--text-muted);
 }
 
 .pub-card {
   display: flex;
-  gap: 1.2em;
-  align-items: flex-start;
-  margin: 1.4em 0;
-  padding: 0.9em;
-  border: 1px solid #e4e4e4;
-  border-radius: 12px;
-  background: #fff;
-  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.9rem 1.05rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 4px 12px rgba(15, 23, 42, 0.02);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 
   &:hover {
-    border-color: $brand-color;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
-    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--brand) 38%, var(--border-subtle));
+    box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.1), 0 4px 12px -4px var(--brand-shadow);
+    transform: translateY(-2px);
   }
 
   @at-root :root[data-theme="dark"] & {
-    background: #1b1b1b;
-    border-color: #2e2e2e;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
 
     &:hover {
-      border-color: $brand-color;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      border-color: color-mix(in srgb, var(--brand) 44%, var(--border-subtle));
+      box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.55), 0 4px 14px -4px var(--brand-shadow);
     }
   }
 }
 
 .pub-thumb {
-  flex: 0 0 215px;
+  flex: 0 0 244px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  img,
-  .pub-thumb-placeholder {
-    width: 215px;
-    height: 145px;
-    object-fit: contain;
-    /* keep figures readable in dark mode and letterbox transparent PNGs cleanly */
-    background: #fff;
-    border-radius: 6px;
+  img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 156px;
+    box-sizing: border-box;
+    padding: 4px;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 10px;
     display: block;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+
+    @at-root :root[data-theme="dark"] & {
+      border-color: rgba(255, 255, 255, 0.12);
+    }
   }
 
   .pub-thumb-placeholder {
+    width: 100%;
+    height: 120px;
+    border-radius: 10px;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #fff;
-    font-family: "Lato", "Helvetica Neue", Helvetica, sans-serif;
-    font-weight: 900;
-    font-size: 1.1em;
+    font-family: $ui-font-family;
+    font-weight: 800;
+    font-size: 1rem;
     text-align: center;
-    padding: 0 0.5em;
-    box-sizing: border-box;
+    padding: 0 0.75rem;
+    border: none;
 
     &.journal {
-      background: linear-gradient(135deg, #3f7cac, #5fa8d3);
+      background: linear-gradient(135deg, #2563eb, #60a5fa);
     }
 
     &.conference {
-      background: linear-gradient(135deg, #ea580c, #fb923c);
+      background: linear-gradient(135deg, var(--brand-deep), var(--brand));
+    }
+
+    &.techreport {
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
     }
 
     &.preprint {
-      background: linear-gradient(135deg, #6c757d, #9aa3ab);
+      background: linear-gradient(135deg, #475569, #94a3b8);
     }
   }
+}
+
+.pub-card:hover .pub-thumb img {
+  border-color: color-mix(in srgb, var(--brand) 28%, rgba(15, 23, 42, 0.08));
 }
 
 .pub-info {
@@ -87,46 +112,118 @@
 }
 
 .pub-badges {
-  margin-bottom: 0.3em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.36rem;
+  margin-bottom: 0.42rem;
+}
+
+.pub-meta-sep {
+  width: 1px;
+  height: 0.82rem;
+  background: var(--border-strong);
+  margin: 0 0.12rem;
+  flex: 0 0 auto;
+}
+
+.pub-keyword {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.13rem 0.52rem;
+  border-radius: 6px;
+  font-family: $ui-font-family;
+  font-size: 0.71rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  line-height: 1.35;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--brand) 4.5%, var(--surface-subtle));
+  border: 1px solid color-mix(in srgb, var(--brand) 14%, var(--border-subtle));
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.pub-card:hover .pub-keyword {
+  color: var(--brand-ink);
+  background: color-mix(in srgb, var(--brand) 8%, var(--surface));
+  border-color: color-mix(in srgb, var(--brand) 26%, var(--border-subtle));
 }
 
 .pub-badge {
-  display: inline-block;
-  padding: 0.1em 0.75em;
-  margin-right: 0.4em;
-  border-radius: 1em;
-  font-size: 0.68em;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #fff;
-
-  &.journal {
-    background: #3f7cac;
-  }
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.62rem;
+  border-radius: 999px;
+  font-family: $mono-font-family;
+  font-size: 0.7rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
 
   &.conference {
-    background: #ea580c;
+    background: color-mix(in srgb, var(--brand) 12%, var(--surface));
+    color: var(--brand-ink);
+    border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
+  }
+
+  &.journal {
+    background: rgba(37, 99, 235, 0.09);
+    color: #1d4ed8;
+    border: 1px solid rgba(37, 99, 235, 0.22);
+
+    @at-root :root[data-theme="dark"] & {
+      background: rgba(96, 165, 250, 0.14);
+      color: #93c5fd;
+      border-color: rgba(96, 165, 250, 0.28);
+    }
+  }
+
+  &.techreport {
+    background: rgba(13, 148, 136, 0.1);
+    color: #0f766e;
+    border: 1px solid rgba(13, 148, 136, 0.25);
+
+    @at-root :root[data-theme="dark"] & {
+      background: rgba(45, 212, 191, 0.14);
+      color: #5eead4;
+      border-color: rgba(45, 212, 191, 0.28);
+    }
   }
 
   &.preprint {
-    background: #6c757d;
+    background: var(--surface-subtle);
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
   }
 
   &.award {
-    background: #e11d48;
+    background: rgba(225, 29, 72, 0.1);
+    color: #be123c;
+    border: 1px solid rgba(225, 29, 72, 0.25);
+
+    @at-root :root[data-theme="dark"] & {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.3);
+    }
   }
 }
 
 .pub-title {
-  font-family: "Lato", "Helvetica Neue", Helvetica, sans-serif;
-  font-weight: bold;
-  font-size: 1.02em;
-  line-height: 1.4;
-  margin-bottom: 0.25em;
+  font-family: $ui-font-family;
+  font-weight: 650;
+  font-size: 1.03rem;
+  line-height: 1.42;
+  letter-spacing: -0.012em;
+  color: var(--heading-color);
+  margin-bottom: 0.28rem;
 }
 
 .pub-authors {
-  font-size: 0.85em;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
 
   .pub-author:not(:first-child)::before {
     content: ", ";
@@ -134,19 +231,23 @@
 
   .pub-author.me {
     font-weight: 700;
-    background: linear-gradient(90deg, var(--brand-mid), var(--brand-hot));
+    background: linear-gradient(90deg, var(--brand-deep), var(--brand));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
 
-    /* keep the CSS-generated comma separator in the normal text colour */
     &::before {
-      -webkit-text-fill-color: $text-color;
+      -webkit-text-fill-color: var(--text-secondary);
     }
 
     @at-root :root[data-theme="dark"] & {
+      background: linear-gradient(90deg, var(--brand-bright), var(--brand-mid));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+
       &::before {
-        -webkit-text-fill-color: $text-color-dark;
+        -webkit-text-fill-color: var(--text-secondary);
       }
     }
   }
@@ -164,12 +265,9 @@
 }
 
 .pub-venue {
-  font-size: 0.85em;
-  color: #777;
-
-  @at-root :root[data-theme="dark"] & {
-    color: #9a9a9a;
-  }
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
 }
 
 .pub-note {
@@ -177,22 +275,45 @@
 }
 
 .pub-links {
-  margin-top: 0.45em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
 
   .pub-link {
-    display: inline-block;
-    font-size: 0.75em;
+    display: inline-flex;
+    align-items: center;
+    font-family: $ui-font-family;
+    font-size: 0.76rem;
     font-weight: 600;
-    padding: 0.15em 0.9em;
-    margin-right: 0.45em;
-    border: 1px solid $brand-color;
-    border-radius: 1em;
-    color: $brand-color;
-    transition: background 0.2s ease, color 0.2s ease;
+    padding: 0.22rem 0.82rem;
+    border-radius: 999px;
+    color: var(--brand-ink);
+    background: color-mix(in srgb, var(--brand) 7%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--brand) 28%, var(--border-subtle));
+    transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
 
     &:hover {
-      background: $brand-color;
-      color: #fff;
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px -3px var(--brand-shadow);
+    }
+
+    &.coming-soon {
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-strong);
+      cursor: default;
+
+      &:hover {
+        color: var(--text-muted);
+        background: var(--surface-subtle);
+        border-color: var(--border-strong);
+        transform: none;
+        box-shadow: none;
+      }
     }
   }
 }
@@ -200,16 +321,22 @@
 @include media-query($on-palm) {
   .pub-card {
     flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
   }
 
   .pub-thumb {
     flex: none;
     width: 100%;
 
-    img,
+    img {
+      max-width: 100%;
+      max-height: 200px;
+    }
+
     .pub-thumb-placeholder {
       width: 100%;
-      height: 150px;
+      height: 130px;
     }
   }
 }

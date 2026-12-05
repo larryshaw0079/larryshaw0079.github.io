@@ -53,17 +53,6 @@
 
   <link rel="stylesheet" href="{{site.baseurl}}/assets/css/main.css">
 
-  {% unless layout.hide_header_nav or page.hide_header_nav %}
-  <header>
-    <h1 class="post-headline">{{site.title}}</h1>
-    <h3 class="post-description">{{site.description}}</h3>
-    {% unless layout.hide_social_footer or page.hide_social_footer %}
-    {% include social-footer.html %}
-    {% endunless %}
-    {% include navigation.html %}
-  </header>
-  {% endunless %}
-
   {% seo %}
 
   {% include favicon.html %}
@@ -106,6 +95,17 @@
       <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
     </button>
   </div>
+
+  {% unless layout.hide_header_nav or page.hide_header_nav %}
+  <header>
+    <h1 class="post-headline">{{site.title}}</h1>
+    <h3 class="post-description">{{site.description}}</h3>
+    {% unless layout.hide_social_footer or page.hide_social_footer %}
+    {% include social-footer.html %}
+    {% endunless %}
+    {% include navigation.html %}
+  </header>
+  {% endunless %}
 
   <main>
     <article>

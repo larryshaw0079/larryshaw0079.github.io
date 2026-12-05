@@ -1,33 +1,52 @@
-/* Profile: circular photo wrapped in a warm gradient ring */
+/* Profile portrait: refined double-ring frame with subtle ambient glow */
 .profile {
-    display: block;
-    width: 204px;
-    height: 204px;
-    object-fit: cover;
-    object-position: center 20%;
-    border: none;
-    padding: 4px;
-    background: linear-gradient(135deg, var(--brand-bright), var(--brand), var(--brand-hot));
-    box-shadow: 0 6px 16px var(--brand-shadow);
-    margin-left: 1rem;
-    margin-right: 0;
-    margin-bottom: 1rem;
-    border-radius: 50%;
-    box-sizing: border-box;
+  display: block;
+  width: 196px;
+  height: 196px;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 3px solid var(--bg-page);
+  padding: 0;
+  border-radius: 50%;
+  box-sizing: border-box;
+  box-shadow:
+    0 0 0 2.5px var(--brand),
+    0 14px 32px -10px var(--brand-shadow),
+    0 4px 12px rgba(15, 23, 42, 0.08);
+  margin: 0.2rem 0 1.25rem 2rem;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 3px var(--brand),
+      0 18px 36px -8px var(--brand-shadow),
+      0 6px 16px rgba(15, 23, 42, 0.1);
+  }
 }
 
 .left {
-    float: left;
+  float: left;
+  margin-left: 0;
+  margin-right: 2rem;
 }
 
 .right {
-    float: right;
+  float: right;
+}
+
+@include media-query($on-palm) {
+  .profile {
+    width: 148px;
+    height: 148px;
+    margin: 0.15rem 0 1rem 1.15rem;
+  }
 }
 
 @include media-query($on-phone) {
   .profile {
-    width: 150px;
-    height: 150px;
-    margin-left: 0.5rem;
+    width: 124px;
+    height: 124px;
+    margin: 0.1rem 0 0.85rem 0.9rem;
   }
 }

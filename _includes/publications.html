@@ -12,6 +12,12 @@
       <div class="pub-badges">
         <span class="pub-badge {{ pub.type }}">{{ pub.venue_short }} {{ pub.year }}</span>
         {%- if pub.award %}<span class="pub-badge award">{{ pub.award }}</span>{%- endif %}
+        {%- if pub.keywords %}
+        <span class="pub-meta-sep" aria-hidden="true"></span>
+        {%- for kw in pub.keywords %}
+        <span class="pub-keyword">{{ kw }}</span>
+        {%- endfor %}
+        {%- endif %}
       </div>
       <div class="pub-title">{{ pub.title }}</div>
       <div class="pub-authors">
@@ -24,7 +30,11 @@
       {%- if pub.links %}
       <div class="pub-links">
         {%- for link in pub.links %}
+        {%- if link[1] and link[1] != "" %}
         <a class="pub-link" href="{{ link[1] }}" target="_blank" rel="noopener noreferrer">{{ link[0] }}</a>
+        {%- else %}
+        <span class="pub-link coming-soon">{{ link[0] }}</span>
+        {%- endif %}
         {%- endfor %}
       </div>
       {%- endif %}
