@@ -41,7 +41,8 @@
     - Benchmark & Harness
   image: /assets/images/pubs/code2obj.png
   links:
-    arXiv (Coming Soon): ""
+    Paper: https://arxiv.org/abs/2612.39734
+    Project: https://larryshaw0079.github.io/code2object/
 
 - title: "Beyond Recognition: Benchmarking and Advancing Fine-Grained Object Understanding"
   authors:
